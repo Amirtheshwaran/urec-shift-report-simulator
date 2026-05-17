@@ -730,30 +730,68 @@ input, select, textarea { font-family: inherit; }
 }
 
 /* ─── Theme Toggle ─── */
-.theme-toggle-fab {
+.theme-switch-container {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+  z-index: 1000;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  cursor: pointer;
-  z-index: 1000;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s, box-shadow 0.2s;
+  gap: 10px;
+  background: var(--bg-card);
+  padding: 8px 12px;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
-.theme-toggle-fab:hover {
-  transform: scale(1.1);
+.theme-switch-container:hover {
   box-shadow: 0 8px 24px rgba(0,0,0,0.15);
 }
-.theme-toggle-fab:active {
-  transform: scale(0.9);
+
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+}
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.theme-switch-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--border);
+  transition: .3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 26px;
+}
+.theme-switch-slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--bg-card);
+  transition: .3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.theme-switch input:focus-visible + .theme-switch-slider {
+  box-shadow: 0 0 0 3px var(--teal-glow);
+}
+.theme-switch input:checked + .theme-switch-slider {
+  background-color: var(--teal);
+}
+.theme-switch input:checked + .theme-switch-slider:before {
+  transform: translateX(20px);
+}
+.theme-switch-icon {
+  font-size: 14px;
+  user-select: none;
 }
 
 /* ─── Responsive ─── */

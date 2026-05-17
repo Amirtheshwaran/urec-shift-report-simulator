@@ -60,14 +60,27 @@ export default function App() {
     setStep(1)
   }, [])
 
+  const ThemeToggle = () => (
+    <div className="theme-switch-container">
+      <span className="theme-switch-icon" role="img" aria-label="Light mode">☀️</span>
+      <label className="theme-switch" aria-label="Toggle theme">
+        <input 
+          type="checkbox" 
+          checked={theme === 'dark'} 
+          onChange={toggleTheme} 
+        />
+        <span className="theme-switch-slider"></span>
+      </label>
+      <span className="theme-switch-icon" role="img" aria-label="Dark mode">🌙</span>
+    </div>
+  )
+
   // Landing screen is full-page (no shell)
   if (step === 0) {
     return (
       <>
         <LandingScreen onStart={handleStart} />
-        <button className="theme-toggle-fab" onClick={toggleTheme} aria-label="Toggle theme">
-          {theme === 'light' ? '🌙' : '☀️'}
-        </button>
+        <ThemeToggle />
       </>
     )
   }
@@ -139,9 +152,7 @@ export default function App() {
         </div>
       </main>
 
-      <button className="theme-toggle-fab" onClick={toggleTheme} aria-label="Toggle theme">
-        {theme === 'light' ? '🌙' : '☀️'}
-      </button>
+      <ThemeToggle />
     </div>
   )
 }
