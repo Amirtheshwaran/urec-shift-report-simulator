@@ -809,3 +809,33 @@ input, select, textarea { font-family: inherit; }
 @media (max-width: 380px) {
   .name-grid { grid-template-columns: 1fr; }
 }
+
+/* ─── Print Styles ─── */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  .topbar, .step-bar, .theme-switch-container, .btn-row, #results-actions {
+    display: none !important;
+  }
+  .app-shell {
+    background: white;
+  }
+  .main-content {
+    padding: 0;
+  }
+  .card {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 20px;
+  }
+  .score-ring svg circle {
+    stroke-width: 4px;
+  }
+  .feedback-item {
+    break-inside: avoid;
+    border: 1px solid #ccc;
+  }
+}

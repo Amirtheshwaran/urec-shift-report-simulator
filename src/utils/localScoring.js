@@ -14,7 +14,7 @@ export function scoreLocally(formData, scenario) {
   let points = 0
   const maxPoints = 100
 
-  const summary = (formData.shiftSummary || '').toLowerCase()
+  const summary = (formData.summary || '').toLowerCase()
   const allText = Object.values(formData).join(' ').toLowerCase()
 
   // 1. Summary length & detail (0-25 pts)
@@ -35,10 +35,22 @@ export function scoreLocally(formData, scenario) {
   }
 
   // 2. Mentions specific scenario elements (0-25 pts)
-  const expectedHits = scenario.expectedItems.filter(item =>
-    allText.includes(item) || summary.includes(item)
-  )
-  const hitRatio = expectedHits.length / scenario.expectedItems.length
+  // Extract keywords from the scenario clues to check if they were mentioned
+  const clueKeywords = scenario.clues.map(clue => {
+    // Get significant words from the clue
+    const words = clue.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 3);
+    return words;
+  });
+
+  let clueHits = 0;
+  clueKeywords.forEach(words => {
+    // If any significant word from the clue is found in the report, count it as a hit
+    if (words.some(w => allText.includes(w))) {
+      clueHits++;
+    }
+  });
+
+  const hitRatio = clueKeywords.length > 0 ? clueHits / clueKeywords.length : 1;
   const elementPoints = Math.round(hitRatio * 25)
   points += elementPoints
   if (hitRatio >= 0.8) {
@@ -77,8 +89,8 @@ export function scoreLocally(formData, scenario) {
   }
 
   // 5. Required fields filled (0-15 pts)
-  const requiredFields = ['shiftSummary', 'staffOnDuty']
-  const filledRequired = requiredFields.filter(f => formData[f] && formData[f].trim().length > 0)
+  const requiredFields = ['summary', 'clockIn', 'clockOut', 'staffLate', 'aedChecked', 'accidents']
+  const filledRequired = requiredFields.filter(f => formData[f] && String(formData[f]).trim().length > 0)
   const fieldRatio = filledRequired.length / requiredFields.length
   points += Math.round(fieldRatio * 15)
   if (fieldRatio < 1) {

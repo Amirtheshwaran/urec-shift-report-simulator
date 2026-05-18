@@ -1,3 +1,5 @@
+
+
 export default function ResultsPanel({ result, onTryAgain }) {
   const { score, label, verdict, strengths, improvements, suggestedSummary } = result
 
@@ -21,6 +23,10 @@ export default function ResultsPanel({ result, onTryAgain }) {
     verdict === 'accept' ? '✅ Report Accepted' :
     verdict === 'revise' ? '⚠️ Needs Revision' :
     '❌ Insufficient'
+
+  const handleDownloadPDF = () => {
+    window.print();
+  }
 
   return (
     <div id="results-panel">
@@ -119,7 +125,10 @@ export default function ResultsPanel({ result, onTryAgain }) {
       </div>
 
       {/* Actions */}
-      <div className="btn-row" style={{ justifyContent: 'center', marginTop: 8 }}>
+      <div id="results-actions" className="btn-row" style={{ justifyContent: 'center', marginTop: 8, gap: '16px' }}>
+        <button className="btn btn-secondary btn-lg" onClick={handleDownloadPDF}>
+          📥 Download PDF Report
+        </button>
         <button className="btn btn-primary btn-lg" onClick={onTryAgain} id="try-again-btn">
           Try Another Scenario →
         </button>
