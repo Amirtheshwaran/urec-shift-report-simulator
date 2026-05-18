@@ -43,11 +43,13 @@ Follow-Up Items: ${formData.followUpItems || '(empty)'}
 Additional Notes: ${formData.additionalNotes || '(empty)'}
 
 GRADING CRITERIA:
-- Completeness (did they document all observations?) — 25 pts
-- Detail & Specificity (times, numbers, locations, names) — 25 pts
+- Completeness (did they document most of the key observations?) — 30 pts
+- Detail & Specificity (numbers, locations, names) — 30 pts (Note: Timestamps are NOT required, do not penalize for missing times)
 - Professional Tone — 15 pts
-- Action Items & Follow-Up (what they did, who they notified) — 20 pts
-- Proper Use of Form Fields (information in right sections) — 15 pts
+- Action Items & Follow-Up (what they did, who they notified) — 15 pts
+- Proper Use of Form Fields (information in right sections) — 10 pts
+
+Please be lenient and encouraging. The trainee does not need to write a massive novel, just a clear summary of the events.
 
 Respond ONLY with valid JSON in this exact format:
 {

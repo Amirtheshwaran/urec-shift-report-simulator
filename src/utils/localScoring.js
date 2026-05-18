@@ -17,24 +17,21 @@ export function scoreLocally(formData, scenario) {
   const summary = (formData.summary || '').toLowerCase()
   const allText = Object.values(formData).join(' ').toLowerCase()
 
-  // 1. Summary length & detail (0-25 pts)
+  // 1. Summary length & detail (0-30 pts)
   const wordCount = summary.split(/\s+/).filter(Boolean).length
-  if (wordCount >= 80) {
-    points += 25
+  if (wordCount >= 40) {
+    points += 30
     strengths.push('Detailed summary with good length and specificity.')
-  } else if (wordCount >= 50) {
-    points += 18
+  } else if (wordCount >= 20) {
+    points += 20
     strengths.push('Adequate summary length.')
-    improvements.push('Add more detail to your summary — aim for 80+ words with specific times, names, and actions taken.')
-  } else if (wordCount >= 25) {
-    points += 10
-    improvements.push('Summary is too brief. Include specific details: what happened, when, what actions were taken, and any follow-up needed.')
+    improvements.push('Add a bit more detail to your summary — aim for 40+ words to cover all events.')
   } else {
-    points += 3
-    improvements.push('Summary is critically short. A good shift report summary should be at least 3-4 sentences covering all notable events.')
+    points += 10
+    improvements.push('Summary is too brief. Try to write at least 2-3 sentences covering the main events.')
   }
 
-  // 2. Mentions specific scenario elements (0-25 pts)
+  // 2. Mentions specific scenario elements (0-35 pts)
   // Extract keywords from the scenario clues to check if they were mentioned
   const clueKeywords = scenario.clues.map(clue => {
     // Get significant words from the clue
@@ -51,28 +48,14 @@ export function scoreLocally(formData, scenario) {
   });
 
   const hitRatio = clueKeywords.length > 0 ? clueHits / clueKeywords.length : 1;
-  const elementPoints = Math.round(hitRatio * 25)
+  const elementPoints = Math.round(hitRatio * 35)
   points += elementPoints
-  if (hitRatio >= 0.8) {
-    strengths.push('Addressed most key scenario elements.')
-  } else if (hitRatio >= 0.5) {
-    improvements.push('Some important details from the scenario were missed. Review what you observed and ensure every notable event is documented.')
+  if (hitRatio >= 0.7) {
+    strengths.push('Addressed key scenario elements well.')
+  } else if (hitRatio >= 0.4) {
+    improvements.push('Some details from the scenario were missed. Review what you observed and ensure notable events are documented.')
   } else {
     improvements.push('Several key scenario elements were not addressed. Re-read the scenario and clues carefully.')
-  }
-
-  // 3. Time specificity (0-15 pts)
-  const timePattern = /\d{1,2}:\d{2}\s*(am|pm)?/gi
-  const times = summary.match(timePattern) || []
-  if (times.length >= 3) {
-    points += 15
-    strengths.push('Good use of specific timestamps.')
-  } else if (times.length >= 1) {
-    points += 8
-    improvements.push('Include more specific times (e.g., "2:30 PM") for each event to create a clear timeline.')
-  } else {
-    points += 0
-    improvements.push('No timestamps found. Always include specific times for events in your shift report.')
   }
 
   // 4. Professional tone check (0-10 pts)
