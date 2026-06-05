@@ -11,6 +11,7 @@ const STEP_LABELS = ['Start', 'Scenario', 'Clues', 'Report', 'Results']
 
 export default function App() {
   const [step, setStep] = useState(0)
+  const [highestStep, setHighestStep] = useState(0)
   const [traineeName, setTraineeName] = useState('')
   const [scenario, setScenario] = useState(null)
   const [result, setResult] = useState(null)
@@ -29,11 +30,13 @@ export default function App() {
     setTraineeName(name)
     setScenario(getRandomScenario())
     setStep(1)
+    setHighestStep(1)
   }, [])
 
   const handleSubmit = useCallback(async (formData) => {
     setLoading(true)
     setStep(4)
+    setHighestStep(4)
 
     try {
       const res = await fetch('/.netlify/functions/evaluate-shift-report', {
@@ -58,6 +61,7 @@ export default function App() {
     setScenario(getRandomScenario())
     setResult(null)
     setStep(1)
+    setHighestStep(1)
   }, [])
 
   const ThemeToggle = () => (
@@ -105,9 +109,15 @@ export default function App() {
             <span key={i}>
               {i > 0 && <span className="step-connector" />}
               <span
-                className={`step-item${i === step ? ' active' : ''}${i < step ? ' done' : ''}`}
+                className={`step-item${i === step ? ' active' : ''}${(i < step || (i <= highestStep && i !== step)) ? ' done' : ''}`}
+                onClick={() => {
+                  if (i > 0 && i <= highestStep && step !== 4 && step !== 0) {
+                    setStep(i)
+                  }
+                }}
+                style={{ cursor: (i > 0 && i <= highestStep && step !== 4 && step !== 0) ? 'pointer' : 'default' }}
               >
-                <span className="step-num">{i < step ? '✓' : i + 1}</span>
+                <span className="step-num">{i < step || (i <= highestStep && i !== step) ? '✓' : i + 1}</span>
                 <span className="step-label-text">{label}</span>
               </span>
             </span>
@@ -118,29 +128,43 @@ export default function App() {
       {/* Main Content */}
       <main className="main-content">
         <div className="container">
-          {step === 1 && (
-            <ScenarioCard scenario={scenario} onContinue={() => setStep(2)} />
-          )}
-
-          {step === 2 && (
-            <DeskClueCard scenario={scenario} onContinue={() => setStep(3)} />
-          )}
-
-          {step === 3 && (
-            <ShiftReportForm
+          {step === 1 && scenario && (
+            <ScenarioCard
+              key="scenario"
               scenario={scenario}
-              traineeName={traineeName}
-              onSubmit={handleSubmit}
+              onContinue={() => { setStep(2); setHighestStep(prev => Math.max(prev, 2)); }}
             />
           )}
 
+          {step === 2 && scenario && (
+            <DeskClueCard
+              key="clues"
+              scenario={scenario}
+              onContinue={() => { setStep(3); setHighestStep(prev => Math.max(prev, 3)); }}
+              onBack={() => setStep(1)}
+            />
+          )}
+
+          <div style={{ display: step === 3 ? 'block' : 'none' }}>
+            {scenario && (
+              <ShiftReportForm
+                scenario={scenario}
+                traineeName={traineeName}
+                onSubmit={handleSubmit}
+                onBack={() => setStep(2)}
+              />
+            )}
+          </div>
+
           {step === 4 && loading && (
-            <div className="card">
+            <div className="card" style={{ textAlign: 'center' }}>
               <div className="loading-wrap">
-                <div className="spinner" />
-                <span>Analyzing your shift report...</span>
+                <div className="loading-dots">
+                  <span /><span /><span />
+                </div>
+                <span>Analyzing your shift report…</span>
                 <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                  Our AI reviewer is evaluating your responses
+                  AI reviewer is evaluating your responses
                 </span>
               </div>
             </div>

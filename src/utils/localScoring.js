@@ -19,6 +19,20 @@ export function scoreLocally(formData, scenario) {
 
   // 1. Summary length & detail (0-30 pts)
   const wordCount = summary.split(/\s+/).filter(Boolean).length
+
+  // Instant fail condition:
+  const minimalAnswers = ['n/a', 'na', 'nothing', 'none', 'all good', 'no', 'nothing to report', 'nothing happened']
+  if (wordCount < 5 || minimalAnswers.includes(summary.trim())) {
+    return {
+      score: 0,
+      label: 'Insufficient',
+      verdict: 'reject',
+      strengths: ['Report submitted.'],
+      improvements: ['The summary is completely inadequate. You must provide details about your shift. Do not use "N/A" or minimal effort answers.'],
+      suggestedSummary: `During the ${scenario.shiftType.toLowerCase()} shift at the ${scenario.facility}, the following was observed: ${scenario.clues.slice(0, 3).join('. ')}. Appropriate actions were documented and follow-up items noted for the next shift.`
+    }
+  }
+
   if (wordCount >= 40) {
     points += 30
     strengths.push('Detailed summary with good length and specificity.')

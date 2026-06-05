@@ -18,7 +18,7 @@ function isOpeningMidday(shiftType) {
   return shiftType !== 'Closing'
 }
 
-export default function ShiftReportForm({ scenario, traineeName, onSubmit }) {
+export default function ShiftReportForm({ scenario, traineeName, onSubmit, onBack }) {
   const fac = scenario.facilityShort // 'Belk', 'Hayes', 'NRFC'
   const isClosing = scenario.shiftType === 'Closing'
   const isOpening = isOpeningMidday(scenario.shiftType)
@@ -116,6 +116,24 @@ export default function ShiftReportForm({ scenario, traineeName, onSubmit }) {
           <span>⚠️</span><span>Please fix the errors below before submitting.</span>
         </div>
       )}
+
+      {/* ── Reference Panel ── */}
+      <details className="ref-panel" open>
+        <summary>Scenario & Clues Reference</summary>
+        <div className="ref-panel-body">
+          <div style={{ fontSize: 13, marginBottom: 12, lineHeight: 1.6 }}>
+            <strong>Context:</strong> {scenario.context}
+          </div>
+          <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 6 }}>
+            Observed Clues:
+          </div>
+          <ul style={{ fontSize: 13, paddingLeft: 20, margin: 0, color: 'var(--text-dim)', lineHeight: 1.5 }}>
+            {scenario.clues.map((clue, i) => (
+              <li key={i} style={{ marginBottom: 4 }}>{clue}</li>
+            ))}
+          </ul>
+        </div>
+      </details>
 
       {/* ── Basic Info ── */}
       <div className="form-section">
@@ -324,6 +342,11 @@ export default function ShiftReportForm({ scenario, traineeName, onSubmit }) {
       </div>
 
       <div className="btn-row" style={{ justifyContent: 'center' }}>
+        {onBack && (
+          <button className="btn btn-ghost" type="button" onClick={onBack} style={{ minWidth: 140 }}>
+            ← BACK
+          </button>
+        )}
         <button className="btn btn-ghost" type="button" style={{ minWidth: 140 }}>SUBMIT LATER</button>
         <button className="btn btn-primary" type="submit" id="submit-report-btn" style={{ minWidth: 140 }}>SUBMIT</button>
       </div>

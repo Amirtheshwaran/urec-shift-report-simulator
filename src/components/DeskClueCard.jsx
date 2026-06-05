@@ -1,4 +1,4 @@
-export default function DeskClueCard({ scenario, onContinue }) {
+export default function DeskClueCard({ scenario, onContinue, onBack }) {
   return (
     <div className="card" id="desk-clue-card">
       <div className="card-header">
@@ -21,12 +21,13 @@ export default function DeskClueCard({ scenario, onContinue }) {
 
       <div className="clue-bullets">
         {scenario.clues.map((clue, i) => (
-          <div className="clue-bullet" key={i}>
+          <div className="clue-bullet" key={i} style={{ '--i': i }}>
             <div className="clue-dot" />
             <span>{clue}</span>
           </div>
         ))}
       </div>
+
 
       <div className="scenario-tip" style={{ marginTop: 16 }}>
         <span>📝</span>
@@ -36,6 +37,11 @@ export default function DeskClueCard({ scenario, onContinue }) {
       </div>
 
       <div className="btn-row">
+        {onBack && (
+          <button className="btn btn-ghost" onClick={onBack}>
+            ← Back
+          </button>
+        )}
         <button className="btn btn-primary" onClick={onContinue} id="write-report-btn">
           Write Shift Report →
         </button>

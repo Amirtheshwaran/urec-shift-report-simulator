@@ -1,10 +1,21 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 
 export default function LandingScreen({ onStart }) {
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
 
   const valid = firstName.trim().length >= 2 && lastName.trim().length >= 2
+
+  const addRipple = useCallback((e) => {
+    const btn = e.currentTarget
+    const rect = btn.getBoundingClientRect()
+    const el = document.createElement('span')
+    el.className = 'ripple-effect'
+    el.style.left = `${e.clientX - rect.left}px`
+    el.style.top  = `${e.clientY - rect.top}px`
+    btn.appendChild(el)
+    el.addEventListener('animationend', () => el.remove())
+  }, [])
 
   return (
     <div className="landing" id="landing-screen">
@@ -47,7 +58,7 @@ export default function LandingScreen({ onStart }) {
           className="btn btn-primary btn-lg"
           style={{ width: '100%', marginTop: 20 }}
           disabled={!valid}
-          onClick={() => onStart(`${firstName.trim()} ${lastName.trim()}`)}
+          onClick={(e) => { addRipple(e); onStart(`${firstName.trim()} ${lastName.trim()}`) }}
           id="start-btn"
         >
           Start Training →

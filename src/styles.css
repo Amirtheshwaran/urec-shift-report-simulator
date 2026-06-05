@@ -179,7 +179,14 @@ input, select, textarea { font-family: inherit; }
   border-radius: var(--radius-lg);
   padding: 28px;
   box-shadow: var(--shadow);
-  animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16,1,0.3,1) both;
+  transition: transform 0.28s cubic-bezier(0.16,1,0.3,1), box-shadow 0.28s ease, border-color 0.28s ease;
+  will-change: transform;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1), 0 0 0 1px var(--border-focus);
+  border-color: var(--border-focus);
 }
 .card + .card { margin-top: 20px; }
 .card-header {
@@ -542,6 +549,14 @@ input, select, textarea { font-family: inherit; }
   border-radius: var(--radius);
   font-size: 13px;
   color: var(--text);
+  opacity: 0;
+  animation: fadeSlideUp 0.4s cubic-bezier(0.16,1,0.3,1) calc(var(--i,0) * 75ms + 80ms) both;
+  transition: border-color 0.2s, background 0.2s, transform 0.22s cubic-bezier(0.16,1,0.3,1);
+}
+.clue-bullet:hover {
+  border-color: var(--teal);
+  background: var(--teal-glow);
+  transform: translateX(6px);
 }
 .clue-dot {
   width: 7px;
@@ -550,6 +565,7 @@ input, select, textarea { font-family: inherit; }
   background: var(--teal);
   margin-top: 5px;
   flex-shrink: 0;
+  animation: glowPulse 2s ease-in-out infinite;
 }
 
 /* ─── Shift Report Form ─── */
@@ -661,10 +677,14 @@ input, select, textarea { font-family: inherit; }
   border: 1px solid var(--border);
   background: var(--bg-input);
   line-height: 1.5;
+  opacity: 0;
+  animation: fadeSlideUp 0.35s cubic-bezier(0.16,1,0.3,1) calc(var(--i,0) * 55ms + 150ms) both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.feedback-item.success { border-color: rgba(45,212,160,0.3); }
-.feedback-item.warning { border-color: rgba(240,168,78,0.3); }
-.feedback-item.danger { border-color: rgba(224,92,106,0.3); }
+.feedback-item:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+.feedback-item.success { border-color: rgba(45,212,160,0.35); }
+.feedback-item.warning { border-color: rgba(240,168,78,0.35); }
+.feedback-item.danger  { border-color: rgba(224,92,106,0.35); }
 .fi-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
 
 .suggested-summary {
@@ -720,13 +740,41 @@ input, select, textarea { font-family: inherit; }
 
 /* ─── Animations ─── */
 @keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.82); }
+  70%  { transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 5px var(--teal); opacity: 1; }
+  50%      { box-shadow: 0 0 16px var(--teal); opacity: 0.65; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes dotBounce {
+  0%,80%,100% { transform: scale(0.75); opacity: 0.4; }
+  40%          { transform: scale(1.2);  opacity: 1; }
+}
+@keyframes gradientDrift {
+  0%,100% { background-position: 0% 50%; }
+  50%     { background-position: 100% 50%; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-12px); }
+}
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+@keyframes stepPing {
+  0%   { box-shadow: 0 0 0 0 var(--teal); }
+  70%  { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 /* ─── Theme Toggle ─── */
@@ -808,6 +856,79 @@ input, select, textarea { font-family: inherit; }
 }
 @media (max-width: 380px) {
   .name-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── Extra Interaction & Motion ─── */
+
+/* Landing animated gradient */
+.landing {
+  background: linear-gradient(135deg, var(--bg) 0%, var(--landing-grad-center) 50%, var(--bg) 100%);
+  background-size: 300% 300%;
+  animation: gradientDrift 8s ease infinite;
+}
+
+/* Active step ping */
+.step-item.active .step-num {
+  animation: stepPing 1.8s ease-out infinite;
+}
+
+/* Loading dots (replace plain spinner text) */
+.loading-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  display: inline-block;
+  animation: dotBounce 1.2s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Score ring colored arc glow */
+.score-ring-arc {
+  filter: drop-shadow(0 0 6px var(--score-color, var(--teal)));
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+/* Name chip hover float */
+.name-chip {
+  transition: all 0.18s cubic-bezier(0.16,1,0.3,1);
+}
+.name-chip:hover { transform: translateY(-2px); box-shadow: 0 4px 12px var(--teal-glow); }
+.name-chip.selected { transform: translateY(-2px); box-shadow: 0 4px 12px var(--teal-glow); }
+
+/* Button ripple */
+.btn { position: relative; overflow: hidden; }
+.btn .ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  margin-top: -30px;
+  margin-left: -30px;
+  background: rgba(255,255,255,0.3);
+  animation: ripple 0.55s ease-out forwards;
+  pointer-events: none;
+}
+
+/* Badge pop */
+.badge {
+  animation: popIn 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* Card icon float */
+.card-icon {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Scenario tip slide */
+.scenario-tip, .training-note {
+  animation: fadeSlideUp 0.5s cubic-bezier(0.16,1,0.3,1) 0.3s both;
 }
 
 /* ─── Print Styles ─── */
