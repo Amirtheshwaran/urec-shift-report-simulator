@@ -1,3 +1,5 @@
+import { isValidEvaluationResult } from '../../src/utils/evaluateReport.js'
+
 /**
  * Netlify serverless function: evaluate-shift-report
  * Uses Google Gemini to grade a shift report submission.
@@ -11,7 +13,7 @@ export default async (req) => {
     })
   }
 
-  const apiKey = Netlify.env.get('GEMINI_API_KEY')
+  const apiKey = globalThis.Netlify?.env?.get('GEMINI_API_KEY')
   if (!apiKey) {
     return new Response(JSON.stringify({ error: 'GEMINI_API_KEY not configured' }), {
       status: 500,
@@ -20,34 +22,52 @@ export default async (req) => {
   }
 
   try {
-    const { formData, scenario } = await req.json()
+    const payload = await req.json()
+    const formData = payload?.formData
+    const scenario = payload?.scenario
+    if (
+      !formData ||
+      typeof formData !== 'object' ||
+      !scenario ||
+      typeof scenario !== 'object' ||
+      !Array.isArray(scenario.clues)
+    ) {
+      return new Response(JSON.stringify({ error: 'Invalid request payload' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    }
 
+    const field = (val) => (val !== undefined && val !== null && String(val).trim() !== '' ? String(val) : '(empty)')
     const prompt = `You are a professional UREC staff training evaluator. A trainee has just completed a shift report for a simulated scenario. Grade their report from 1-100 and provide specific, professional feedback.
 
 SCENARIO:
-Facility: ${scenario.facility}
-Shift Type: ${scenario.shiftType}
-Context: ${scenario.context}
+Facility: ${field(scenario.facility)}
+Shift Type: ${field(scenario.shiftType)}
+Context: ${field(scenario.context)}
 Key observations the trainee should have documented:
 ${scenario.clues.map((c, i) => `${i + 1}. ${c}`).join('\n')}
 
 TRAINEE'S SHIFT REPORT:
-Staff: ${formData.staffOnDuty}
-Date: ${formData.date}
-Shift Summary: ${formData.shiftSummary || '(empty)'}
-Maintenance Issues: ${formData.maintenanceIssues || '(empty)'}
-Equipment Status: ${formData.equipmentStatus || '(empty)'}
-Patron Interactions: ${formData.patronInteractions || '(empty)'}
-Incidents/Emergencies: ${formData.incidentsOrEmergencies || '(empty)'}
-Follow-Up Items: ${formData.followUpItems || '(empty)'}
-Additional Notes: ${formData.additionalNotes || '(empty)'}
+Trainee: ${field(formData.traineeName)}
+Date: ${field(formData.date)}
+Clock In / Out: ${field(formData.clockIn)} / ${field(formData.clockOut)}
+Staff Late: ${field(formData.staffLate)}
+AED Checked: ${field(formData.aedChecked)}
+Accidents / First Aid: ${field(formData.accidents)} / ${field(formData.firstAidUsed)}
+Lost & Found: ${field(formData.lostFoundCount)} (${field(formData.lostFoundForm)})
+Maintenance Issues: ${field(formData.maintenanceIssues)}
+Damaged Equipment: ${field(formData.damagedEquipment)} ${field(formData.damagedEquipmentName)}
+Keys Returned: ${field(formData.keysReturned)}
+Summary of Shift: ${field(formData.summary)}
+Additional Comments: ${field(formData.additionalComments)}
 
 GRADING CRITERIA:
-- Completeness (did they document most of the key observations?) — 30 pts
-- Detail & Specificity (numbers, locations, names) — 30 pts (Note: Timestamps are NOT required, do not penalize for missing times)
-- Professional Tone — 15 pts
-- Action Items & Follow-Up (what they did, who they notified) — 15 pts
-- Proper Use of Form Fields (information in right sections) — 10 pts
+- Completeness (did they document most of the key observations?) - 30 pts
+- Detail & Specificity (numbers, locations, names) - 30 pts (Note: Timestamps are NOT required, do not penalize for missing times)
+- Professional Tone - 15 pts
+- Action Items & Follow-Up (what they did, who they notified) - 15 pts
+- Proper Use of Form Fields (information in right sections) - 10 pts
 
 Please be lenient and encouraging. The trainee does not need to write a massive novel, just a clear summary of the events.
 
@@ -88,6 +108,9 @@ Respond ONLY with valid JSON in this exact format:
     if (!text) throw new Error('Empty response from Gemini')
 
     const result = JSON.parse(text)
+    if (!isValidEvaluationResult(result)) {
+      throw new Error('Malformed evaluation JSON from Gemini')
+    }
 
     return new Response(JSON.stringify(result), {
       status: 200,

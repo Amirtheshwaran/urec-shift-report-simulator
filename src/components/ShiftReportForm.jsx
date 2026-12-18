@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 /**
- * ShiftReportForm — matches exact Connect2 format per facility + shift type.
+ * ShiftReportForm: modeled after Connect2-style reports per facility + shift type.
  * 6 variants: Belk Opening/Midday, Belk Closing, Hayes Opening/Midday, Hayes Closing,
  *             NRFC Opening/Midday, NRFC Closing.
  * Mid-Shift scenarios use the Opening/Midday form.
@@ -50,7 +50,6 @@ export default function ShiftReportForm({ scenario, traineeName, onSubmit, onBac
     // Closing specific
     damagedEquipment: '',
     damagedEquipmentName: '',
-    doorsLocked: false,
     // Hayes/NRFC closing
     lightsOffTime: '',
     bathroomsLockedTime: '',
@@ -97,7 +96,7 @@ export default function ShiftReportForm({ scenario, traineeName, onSubmit, onBac
         <div className="card-icon">📝</div>
         <div>
           <div className="card-title">{title}</div>
-          <div className="card-subtitle">Powered by Connect2Concepts</div>
+          <div className="card-subtitle">Simulated Connect2-style shift report</div>
         </div>
       </div>
 
