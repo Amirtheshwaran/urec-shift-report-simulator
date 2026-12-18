@@ -1,18 +1,16 @@
 # UREC Shift Report Simulator
 
-Web-based training simulator for University Recreation student staff practicing operational shift reports.
+A ball pump and two soccer balls are missing at closing. What does the next shift need to know?
 
-## Why it exists
+University Recreation staff can practice writing a handoff using 12 fictional scenarios across three facilities. Read the scenario, check the desk clues, then submit a report for feedback. Scoring runs locally when the Gemini service is unavailable.
 
-New student supervisors often learn shift reporting on the job across different recreation facilities, where missing details (equipment issues, AED checks, lost-and-found counts, follow-up actions) make handoffs between shifts harder. This app gives trainees synthetic facility scenarios to practice writing clear, structured reports before submitting them in real operations.
+![Practice scenario showing a closing shift at the Northeast Recreational Field Complex](docs/closing-shift.jpg)
 
 ## How it works
 
-1. **Scenario and desk clues:** Randomly selects one of 12 synthetic scenarios across three facilities (4 each for NRFC, Hayes Field Complex, and Belk Gymnasium), covering 6 Opening, 3 Closing, and 3 Mid-Shift exercises.
-2. **Dynamic form:** Renders one of 6 facility/shift form variants modeled after Connect2-style shift reports.
-3. **Evaluation with offline fallback:**
-   - When deployed on Netlify with `GEMINI_API_KEY` set, the client posts `{ formData, scenario }` to `netlify/functions/evaluate-shift-report.js`, which calls `gemini-2.0-flash` requesting structured JSON feedback (`score`, `label`, `verdict`, `strengths`, `improvements`, `suggestedSummary`).
-   - When the serverless endpoint is unavailable (such as on GitHub Pages or local Vite dev without Netlify CLI), returns an error, or emits malformed JSON, the client falls back cleanly to `scoreLocally()` (`src/utils/localScoring.js`) and labels the results panel accordingly.
+- The simulator picks an opening, mid-shift, or closing scenario and loads the matching report form.
+- On Netlify, the [evaluation function](netlify/functions/evaluate-shift-report.js) sends the scenario and report to Gemini for feedback and a suggested summary.
+- If the request fails or the response is malformed, the [local scorer](src/utils/localScoring.js) grades the report in the browser. The results panel shows which scorer ran.
 
 Local heuristic scoring weights (0 to 100):
 - Summary length and detail: 30 points
@@ -21,15 +19,12 @@ Local heuristic scoring weights (0 to 100):
 - Required form fields completed: 15 points
 - Action items and follow-up language: 10 points
 
-## Architecture
-
-- **Frontend:** React `18.3.1`, Vite `5.4.10`, vanilla CSS with theme variables (`src/App.jsx`, `src/components/*`, `src/data/scenarios.js`, `src/utils/localScoring.js`, `src/utils/evaluateReport.js`).
-- **Serverless backend:** Netlify Functions v2 (`netlify/functions/evaluate-shift-report.js`, `netlify.toml`), calling the Gemini REST API with no additional SDK dependency.
-
 ## Local development and testing
 
+Run the React app with Vite. You can complete a practice shift without an API key.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
