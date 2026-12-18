@@ -5,7 +5,7 @@ import DeskClueCard from './components/DeskClueCard'
 import ShiftReportForm from './components/ShiftReportForm'
 import ResultsPanel from './components/ResultsPanel'
 import { getRandomScenario } from './data/scenarios'
-import { scoreLocally } from './utils/localScoring'
+import { evaluateShiftReport } from './utils/evaluateReport'
 
 const STEP_LABELS = ['Start', 'Scenario', 'Clues', 'Report', 'Results']
 
@@ -39,19 +39,8 @@ export default function App() {
     setHighestStep(4)
 
     try {
-      const res = await fetch('/.netlify/functions/evaluate-shift-report', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ formData, scenario }),
-      })
-
-      if (!res.ok) throw new Error('API error')
-      const data = await res.json()
-      setResult(data)
-    } catch {
-      // Fallback to local scoring
-      const localResult = scoreLocally(formData, scenario)
-      setResult(localResult)
+      const evaluation = await evaluateShiftReport(formData, scenario)
+      setResult(evaluation)
     } finally {
       setLoading(false)
     }

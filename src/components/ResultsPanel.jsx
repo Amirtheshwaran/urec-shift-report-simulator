@@ -69,7 +69,11 @@ export default function ResultsPanel({ result, onTryAgain }) {
           <div className="card-icon">📊</div>
           <div>
             <div className="card-title">Your Results</div>
-            <div className="card-subtitle">AI-powered feedback on your shift report</div>
+            <div className="card-subtitle">
+              {result.evaluationSource === 'ai'
+                ? 'AI-assisted feedback on your shift report'
+                : 'Local heuristic feedback (AI endpoint unavailable)'}
+            </div>
           </div>
         </div>
 
