@@ -44,6 +44,18 @@ Production build:
 npm run build
 ```
 
+### Check the full practice flow
+
+After building, run the static site in headless Chromium with Python 3.12 and Playwright. The test serves the build from disk, blocks external requests and checks that scoring never posts trainee data.
+
+```bash
+python -m pip install playwright==1.62.0
+python -m playwright install chromium
+python tests/practice.py
+```
+
+The first six scenarios run at 390px and the remaining six at 1240px. Each run checks that reviewing clues preserves the draft and starting another shift clears it.
+
 ## Known limitations
 
 - `vite.config.js` sets `base: '/urec-shift-report-simulator/'` for GitHub Pages hosting, where the Netlify Function endpoint does not exist (so the Pages build always uses local heuristic scoring). Netlify root deployments require adjusting `base` to `'/'`.
