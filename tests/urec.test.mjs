@@ -196,3 +196,19 @@ test('serverless handler enforces method, key, payload validation, and real form
     globalThis.fetch = origFetch
   }
 })
+
+test('GitHub Pages scores reports without sending trainee data', async (t) => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'location')
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, 'location', previous)
+    else delete globalThis.location
+  })
+  Object.defineProperty(globalThis, 'location', {
+    configurable: true, value: new URL('https://example.github.io/training/'),
+  })
+  const request = t.mock.fn()
+  const form = makeCompleteForm()
+  const result = await evaluateShiftReport(form, sampleScenario, request)
+  assert.equal(request.mock.callCount(), 0)
+  assert.deepEqual(result, { ...scoreLocally(form, sampleScenario), evaluationSource: 'local' })
+})

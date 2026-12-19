@@ -14,10 +14,15 @@ export function isValidEvaluationResult(data) {
   return true
 }
 
-export async function evaluateShiftReport(formData, scenario, fetchImpl = fetch) {
+export async function evaluateShiftReport(formData, scenario, fetchImpl = globalThis.fetch) {
+  // Static Pages deployments have no scoring service. Keep reports in the browser.
+  if (globalThis.location?.hostname?.endsWith('.github.io') || !fetchImpl) {
+    return { ...scoreLocally(formData, scenario), evaluationSource: 'local' }
+  }
   try {
     const res = await fetchImpl('/.netlify/functions/evaluate-shift-report', {
       method: 'POST',
+      signal: AbortSignal.timeout(15000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ formData, scenario }),
     })

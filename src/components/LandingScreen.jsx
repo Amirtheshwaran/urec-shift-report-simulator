@@ -26,12 +26,12 @@ export default function LandingScreen({ onStart }) {
         Shift Report <span>Simulator</span>
       </h1>
       <p className="landing-subtitle">
-        Practice writing professional shift reports. You'll be given a randomized facility scenario, observe the clues, fill out a report, and receive AI-powered feedback on your performance.
+        Read the shift notes, check the desk clues, and write a handoff for the next supervisor.
       </p>
       <div className="landing-card">
         <h2>Who's training today?</h2>
         <div className="form-group" style={{ marginBottom: 14 }}>
-          <label className="form-label">First Name<span className="required">*</span></label>
+          <label className="form-label" htmlFor="first-name-input">First Name<span className="required">*</span></label>
           <input
             className="form-input"
             type="text"
@@ -43,7 +43,7 @@ export default function LandingScreen({ onStart }) {
           />
         </div>
         <div className="form-group" style={{ marginBottom: 0 }}>
-          <label className="form-label">Last Name<span className="required">*</span></label>
+          <label className="form-label" htmlFor="last-name-input">Last Name<span className="required">*</span></label>
           <input
             className="form-input"
             type="text"
@@ -64,7 +64,7 @@ export default function LandingScreen({ onStart }) {
           Start Training →
         </button>
         <div className="training-note">
-          <strong>How it works:</strong> You'll see a facility scenario with clues, then fill out a shift report. An AI reviewer will score your report from 1-100 and provide specific, actionable feedback.
+          <strong>How it works:</strong> Use a practice name. After you submit, you’ll get a score out of 100 and suggestions for improving your report.
         </div>
       </div>
     </div>

@@ -346,7 +346,6 @@ export default function ShiftReportForm({ scenario, traineeName, onSubmit, onBac
             ← BACK
           </button>
         )}
-        <button className="btn btn-ghost" type="button" style={{ minWidth: 140 }}>SUBMIT LATER</button>
         <button className="btn btn-primary" type="submit" id="submit-report-btn" style={{ minWidth: 140 }}>SUBMIT</button>
       </div>
     </form>

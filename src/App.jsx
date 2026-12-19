@@ -135,7 +135,7 @@ export default function App() {
           )}
 
           <div style={{ display: step === 3 ? 'block' : 'none' }}>
-            {scenario && (
+            {scenario && step !== 4 && (
               <ShiftReportForm
                 scenario={scenario}
                 traineeName={traineeName}
@@ -153,7 +153,7 @@ export default function App() {
                 </div>
                 <span>Analyzing your shift report…</span>
                 <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                  AI reviewer is evaluating your responses
+                  Checking report details and follow-up actions
                 </span>
               </div>
             </div>

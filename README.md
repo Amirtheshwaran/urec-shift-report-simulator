@@ -12,7 +12,7 @@ University Recreation staff can practice writing a handoff using 12 fictional sc
 
 - The simulator picks an opening, mid-shift, or closing scenario and loads the matching report form.
 - On Netlify, the [evaluation function](netlify/functions/evaluate-shift-report.js) sends the scenario and report to Gemini for feedback and a suggested summary.
-- If the request fails or the response is malformed, the [local scorer](src/utils/localScoring.js) grades the report in the browser. The results panel shows which scorer ran.
+- If the request fails, takes longer than 15 seconds, or returns malformed data, the [local scorer](src/utils/localScoring.js) grades the report in the browser. The results panel shows which scorer ran.
 
 Local heuristic scoring weights (0 to 100):
 - Summary length and detail: 30 points
@@ -48,6 +48,6 @@ npm run build
 
 - `vite.config.js` sets `base: '/urec-shift-report-simulator/'` for GitHub Pages hosting, where the Netlify Function endpoint does not exist (so the Pages build always uses local heuristic scoring). Netlify root deployments require adjusting `base` to `'/'`.
 - `src/data/referenceSamples.js` is present as sample reference data but is not currently wired into the UI.
-- The `SUBMIT LATER` button in `ShiftReportForm.jsx` is a visual placeholder without persistence.
+- Drafts stay in memory while you review clues. Starting another shift or refreshing the page clears them.
 - `eslint.config.js` is committed, though ESLint packages are not listed in `package.json`.
 - Scenarios and desk clues are synthetic practice examples and do not contain real staff names, student IDs, or real incident records.

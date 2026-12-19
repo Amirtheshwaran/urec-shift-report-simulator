@@ -72,7 +72,7 @@ export default function ResultsPanel({ result, onTryAgain }) {
             <div className="card-subtitle">
               {result.evaluationSource === 'ai'
                 ? 'AI-assisted feedback on your shift report'
-                : 'Local heuristic feedback (AI endpoint unavailable)'}
+                : 'Scored in your browser using the shift checklist'}
             </div>
           </div>
         </div>
