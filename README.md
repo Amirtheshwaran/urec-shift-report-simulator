@@ -4,6 +4,8 @@ A ball pump and two soccer balls are missing at closing. What does the next shif
 
 University Recreation staff can practice writing a handoff using 12 fictional scenarios across three facilities. Read the scenario, check the desk clues, then submit a report for feedback. Scoring runs locally when the Gemini service is unavailable.
 
+[Try a practice shift](https://amirtheshwaran.github.io/urec-shift-report-simulator/) · The demo scores reports locally in your browser.
+
 ![Practice scenario showing a closing shift at the Northeast Recreational Field Complex](docs/closing-shift.jpg)
 
 ## How it works
