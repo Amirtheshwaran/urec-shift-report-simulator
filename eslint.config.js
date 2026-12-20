@@ -17,5 +17,10 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+    rules: { 'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }] },
+  },
+  {
+    files: ['netlify/**/*.js', 'tests/**/*.mjs', '*.config.js'],
+    languageOptions: { globals: globals.node },
   },
 ])

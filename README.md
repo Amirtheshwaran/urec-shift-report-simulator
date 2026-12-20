@@ -56,10 +56,12 @@ python tests/practice.py
 
 The first six scenarios run at 390px and the remaining six at 1240px. Each run checks that reviewing clues preserves the draft and starting another shift clears it.
 
-## Known limitations
+## Good to know
 
-- `vite.config.js` sets `base: '/urec-shift-report-simulator/'` for GitHub Pages hosting, where the Netlify Function endpoint does not exist (so the Pages build always uses local heuristic scoring). Netlify root deployments require adjusting `base` to `'/'`.
-- `src/data/referenceSamples.js` is present as sample reference data but is not currently wired into the UI.
+- The public demo always scores in your browser. GitHub Pages cannot run the Gemini function, so that part needs a Netlify deploy.
 - Drafts stay in memory while you review clues. Starting another shift or refreshing the page clears them.
-- `eslint.config.js` is committed, though ESLint packages are not listed in `package.json`.
-- Scenarios and desk clues are synthetic practice examples and do not contain real staff names, student IDs, or real incident records.
+- The scenarios are made up. They contain no real staff names, student IDs or incident records.
+
+## License
+
+[MIT](LICENSE)

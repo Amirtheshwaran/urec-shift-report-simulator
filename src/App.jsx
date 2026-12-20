@@ -9,6 +9,19 @@ import { evaluateShiftReport } from './utils/evaluateReport'
 
 const STEP_LABELS = ['Start', 'Scenario', 'Clues', 'Report', 'Results']
 
+function ThemeToggle({ theme, onToggle }) {
+  return (
+    <div className="theme-switch-container">
+      <span className="theme-switch-icon" role="img" aria-label="Light mode">☀️</span>
+      <label className="theme-switch" aria-label="Toggle theme">
+        <input type="checkbox" checked={theme === 'dark'} onChange={onToggle} />
+        <span className="theme-switch-slider"></span>
+      </label>
+      <span className="theme-switch-icon" role="img" aria-label="Dark mode">🌙</span>
+    </div>
+  )
+}
+
 export default function App() {
   const [step, setStep] = useState(0)
   const [highestStep, setHighestStep] = useState(0)
@@ -53,27 +66,12 @@ export default function App() {
     setHighestStep(1)
   }, [])
 
-  const ThemeToggle = () => (
-    <div className="theme-switch-container">
-      <span className="theme-switch-icon" role="img" aria-label="Light mode">☀️</span>
-      <label className="theme-switch" aria-label="Toggle theme">
-        <input 
-          type="checkbox" 
-          checked={theme === 'dark'} 
-          onChange={toggleTheme} 
-        />
-        <span className="theme-switch-slider"></span>
-      </label>
-      <span className="theme-switch-icon" role="img" aria-label="Dark mode">🌙</span>
-    </div>
-  )
-
   // Landing screen is full-page (no shell)
   if (step === 0) {
     return (
       <>
         <LandingScreen onStart={handleStart} />
-        <ThemeToggle />
+        <ThemeToggle theme={theme} onToggle={toggleTheme} />
       </>
     )
   }
@@ -165,7 +163,7 @@ export default function App() {
         </div>
       </main>
 
-      <ThemeToggle />
+      <ThemeToggle theme={theme} onToggle={toggleTheme} />
     </div>
   )
 }

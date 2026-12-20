@@ -2,7 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  base: '/urec-shift-report-simulator/',
+  // GitHub Pages serves the app from a subfolder, Netlify from the root.
+  base: process.env.NETLIFY ? '/' : '/urec-shift-report-simulator/',
   plugins: [react()],
   server: {
     port: 5173,
